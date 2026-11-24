@@ -1,0 +1,9 @@
+{
+  "name": "womensci",
+  "version": "1.0.0",
+  "private": true,
+  "description": "《她，改变了世界》女科学家科普短视频剧集与出片管线校验",
+  "scripts": {
+    "test": "node --test tests/series.test.mjs"
+  }
+}

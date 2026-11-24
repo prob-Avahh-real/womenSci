@@ -1,0 +1,90 @@
+{
+  "series": "她，改变了世界——女科学家小故事",
+  "episode_id": "ep01",
+  "title": "吴健雄：被诺奖遗忘的核物理女王",
+  "aspect_ratio": "16:9",
+  "resolution": "1080p",
+  "total_duration_sec": 150,
+  "tool": "可灵 Kling / 即梦 Seedance 通用",
+  "prompt_note": "核心元素≤3个，含运镜与光线，中文提示词；单段AI素材5-10s，拼接时由render.py按target_duration_sec填充",
+  "shots": [
+    {
+      "shot": 1,
+      "narration_lines": "1-2",
+      "target_duration_sec": 13.0,
+      "prompt": "1957年诺贝尔颁奖典礼大厅，暖金色灯光，两个空空的嘉宾席位，镜头缓慢推近，电影感，浅景深"
+    },
+    {
+      "shot": 2,
+      "narration_lines": "3-4",
+      "target_duration_sec": 14.0,
+      "prompt": "1930年代江南水乡书香门第，书房里父亲教小女孩读书，母亲在一旁缝补衣裳，暖黄色灯光，电影感"
+    },
+    {
+      "shot": 3,
+      "narration_lines": "5",
+      "target_duration_sec": 9.5,
+      "prompt": "泛黄的族谱册页，一支毛笔在纸上缓缓写下健雄二字，窗边晨光，特写镜头"
+    },
+    {
+      "shot": 4,
+      "narration_lines": "6",
+      "target_duration_sec": 7.5,
+      "prompt": "1936年远洋客轮甲板，一位穿旗袍的年轻女子凭栏远望大海，海风吹起衣角，黄昏光线，横移镜头"
+    },
+    {
+      "shot": 5,
+      "narration_lines": "7",
+      "target_duration_sec": 5.7,
+      "prompt": "1940年代大学物理实验室，黑板上写满白色粉笔公式，一位女性背影站在黑板前，柔和台灯光"
+    },
+    {
+      "shot": 6,
+      "narration_lines": "8",
+      "target_duration_sec": 10.3,
+      "prompt": "战时绝密实验室，老式仪表盘指针跳动，绿色示波器光点，暗蓝色调，紧张氛围，特写镜头"
+    },
+    {
+      "shot": 7,
+      "narration_lines": "9-11",
+      "target_duration_sec": 18.4,
+      "prompt": "两位1950年代华人男性物理学家站在黑板前写公式讨论，一人手指一行等式，逆光，纪实风格"
+    },
+    {
+      "shot": 8,
+      "narration_lines": "12-13",
+      "target_duration_sec": 13.3,
+      "prompt": "深夜实验室，一位女科学家独自俯身调试冒着白雾的低温仪器，头顶一盏灯，蓝色冷光，孤独而坚定"
+    },
+    {
+      "shot": 9,
+      "narration_lines": "14",
+      "target_duration_sec": 6.2,
+      "prompt": "精密实验装置旁闪烁的盖革计数器，一面镜子映出实验台，金属冷光，微距特写"
+    },
+    {
+      "shot": 10,
+      "narration_lines": "15",
+      "target_duration_sec": 8.6,
+      "prompt": "一张泛黄的诺贝尔奖名单纸，一支笔在其中一个名字上轻轻划掉，镜头缓慢拉远，冷色调"
+    },
+    {
+      "shot": 11,
+      "narration_lines": "16",
+      "target_duration_sec": 8.6,
+      "prompt": "一位中年女科学家重新坐回实验台前，戴上护目镜，神情平静专注，暖色侧光，中景"
+    },
+    {
+      "shot": 12,
+      "narration_lines": "17-18",
+      "target_duration_sec": 9.9,
+      "prompt": "一位银发的华人女科学家站在大学讲台上演讲，台下坐满听众，聚光灯，庄重温暖，正面中景"
+    },
+    {
+      "shot": 13,
+      "narration_lines": "19",
+      "target_duration_sec": 6.2,
+      "prompt": "夜空下平静如镜的湖面倒映星空，水面泛起细微涟漪，镜头缓缓上升拉远，静谧，电影感"
+    }
+  ]
+}

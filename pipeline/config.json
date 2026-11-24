@@ -1,0 +1,41 @@
+{
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "sentence_gap_sec": 0.35,
+  "resolution": "1920x1080",
+  "aspect_ratio": "16:9",
+  "bgm_volume": 0.15,
+  "font_size": 42,
+  "font_file": "",
+  "out_dir": "build",
+  "season_episodes": 12,
+  "palette": {
+    "bg_dark": "#0A0E1E",
+    "ink": "#F2F5FF",
+    "muted": "#8899BB",
+    "accent": "#FFC24B",
+    "accent2": "#6B8CFF",
+    "cobalt": "#C87828",
+    "cobalt_edge": "#FFC878",
+    "beta_cold": "#78C8FF",
+    "beta_warm": "#FF78AA",
+    "trail_cold": "#5AA0DC",
+    "trail_warm": "#DC6E96"
+  },
+  "subtitle": {
+    "font_file": "",
+    "font_size": 48,
+    "color": "#F2F5FF",
+    "accent_color": "#FFC24B",
+    "keywords": [],
+    "stroke_color": "#000000",
+    "stroke_width": 2,
+    "plate_color": "#0A0E1E",
+    "plate_opacity": 0.55,
+    "plate_radius": 20,
+    "plate_padding_x": 36,
+    "plate_padding_y": 14,
+    "margin_bottom": 96,
+    "max_width_ratio": 0.84,
+    "max_lines": 2
+  }
+}

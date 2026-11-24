@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第9镜 · 宇称不守恒 —— 镜面左右破裂</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin:0; background:#0a0e1e; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; color:#eee; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; }
+  canvas { width:min(96vw, calc(94vh * 16 / 9)); height:auto; border-radius:8px; box-shadow:0 0 40px rgba(120,160,255,.15); background:#0a0e1e; }
+  .bar { margin-top:16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; justify-content:center; }
+  button { background:#2b3a6b; color:#fff; border:none; padding:9px 20px; border-radius:6px; cursor:pointer; font-size:14px; }
+  button:hover { background:#3a4d8f; }
+  input[type=range] { width:min(60vw,480px); accent-color:#6b8cff; }
+  .hint { color:#8899bb; font-size:12px; margin-top:10px; text-align:center; }
+</style>
+</head>
+<body>
+<canvas id="cv" width="1920" height="1080"></canvas>
+<div class="bar">
+  <button id="btn">暂停</button>
+  <input id="seek" type="range" min="0" max="10" step="0.01" value="0">
+  <span id="time">0.0s</span>
+</div>
+<div class="hint">吴健雄 钴-60 实验 · 宇称不守恒 —— 镜中左右不再相同　（4 段：对称 → 裂纹 → 破裂 → 定格）</div>
+
+<script>
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const W = cv.width, H = cv.height, MIRROR_X = W / 2, DURATION = 10;
+let playing = true, t = 0, last = performance.now();
+
+// 与 pipeline/canvas_mirror.py 的 phase() 保持一致
+function phase(t) {
+  if (t < 2) return [0, 0, '宇宙的镜子：左右应该对称'];
+  if (t < 4) { const k = (t - 2) / 2; return [k, 0, '可是，真的对称吗？']; }
+  if (t < 7) { const k = (t - 4) / 3; return [0.4 + 0.6 * k, 42 * k, '实验发现：左右并不对称']; }
+  return [1, 42, '宇称不守恒 —— 镜中左右不再相同'];
+}
+
+function spinArrow(cx, cy) {
+  ctx.strokeStyle = '#f0f0f5'; ctx.fillStyle = '#f0f0f5'; ctx.lineWidth = 5;
+  const yTop = cy - 70, yBot = cy + 70;
+  ctx.beginPath(); ctx.moveTo(cx, yBot); ctx.lineTo(cx, yTop); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx, yTop - 16); ctx.lineTo(cx - 9, yTop + 2); ctx.lineTo(cx + 9, yTop + 2); ctx.fill();
+}
+
+function draw() {
+  ctx.fillStyle = '#0a0e1e'; ctx.fillRect(0, 0, W, H);
+  const [crack, shift, caption] = phase(t);
+  const lc = [W * 0.32, H / 2], rc = [W * 0.68, H / 2];
+
+  // 两个钴-60 核 + 自旋箭头
+  for (const c of [lc, rc]) {
+    ctx.fillStyle = '#c87828'; ctx.strokeStyle = '#ffc878'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(c[0], c[1], 30, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    spinArrow(c[0], c[1]);
+  }
+
+  // 电子（β 粒子）围绕核发射，右侧带 shift 偏转
+  const n = 14;
+  for (let i = 0; i < n; i++) {
+    const base = i * (360 / n) + 18;
+    const radius = (t * 70 + i * 34) % 170;
+    const la = base * Math.PI / 180;
+    const lx = lc[0] + radius * Math.cos(la), ly = lc[1] + radius * Math.sin(la);
+    const ra = (180 - base + shift) * Math.PI / 180;
+    const rx = rc[0] + radius * Math.cos(ra), ry = rc[1] + radius * Math.sin(ra);
+    ctx.strokeStyle = 'rgba(90,160,220,0.8)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(lc[0], lc[1]); ctx.lineTo(lx, ly); ctx.stroke();
+    ctx.strokeStyle = 'rgba(220,110,150,0.8)';
+    ctx.beginPath(); ctx.moveTo(rc[0], rc[1]); ctx.lineTo(rx, ry); ctx.stroke();
+    ctx.fillStyle = '#78c8ff';
+    ctx.beginPath(); ctx.arc(lx, ly, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ff78aa';
+    ctx.beginPath(); ctx.arc(rx, ry, 6, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // 镜面 + 裂纹
+  ctx.strokeStyle = '#8899bb'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(MIRROR_X, 0); ctx.lineTo(MIRROR_X, H); ctx.stroke();
+  if (crack > 0) {
+    const seeds = [[-0.35, -0.28], [0.18, -0.12], [-0.25, 0.05], [0.15, 0.22]];
+    ctx.strokeStyle = '#f2f5ff'; ctx.lineWidth = 2;
+    for (const [dyN, dxN] of seeds) {
+      const y = H * 0.5 + dyN * H, x1 = MIRROR_X + dxN * W * crack, y1 = y + dyN * H * crack * 0.5;
+      ctx.beginPath(); ctx.moveTo(MIRROR_X, y); ctx.lineTo(x1, y1); ctx.stroke();
+    }
+  }
+
+  // 标签与说明：阶段文案放顶部居中（accent 色），避开底部烧录字幕区
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#f2f5ff';
+  ctx.font = '54px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText('现实世界', W * 0.16, 60);
+  ctx.fillText('镜中世界', W * 0.84, 60);
+  ctx.fillStyle = '#ffc24b';
+  ctx.font = '40px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillText(caption, W / 2, 60);
+}
+
+function loop(now) {
+  if (playing) { t += (now - last) / 1000; if (t >= DURATION) t = 0; }
+  last = now;
+  draw();
+  document.getElementById('seek').value = t;
+  document.getElementById('time').textContent = t.toFixed(1) + 's';
+  requestAnimationFrame(loop);
+}
+
+document.getElementById('btn').onclick = () => {
+  playing = !playing;
+  document.getElementById('btn').textContent = playing ? '暂停' : '播放';
+};
+document.getElementById('seek').oninput = (e) => { t = parseFloat(e.target.value); };
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
